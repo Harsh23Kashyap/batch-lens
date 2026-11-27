@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-28",
+  "state": "before any real-model forward score; weights still acquiring",
+  "files": {
+    "PROTOCOL.md": "a9707efa25351ce70614c0dd2125dfdb96fa375c07f6fced7c7f05fec3c826e7",
+    "src/batch_lens.py": "17ea7063fb88988106f6dbd60b5fbc94b20db8e2a95aa84c405bd5fa8e3b808e",
+    "scripts/run.py": "4564b8985925f00822cc246f380370010f5a2e394115420c97c90f68774b086f",
+    "scripts/prepare.py": "e9f40977a30cb92593abe976184e3bc40bf322ab83672f20398497452a281109",
+    "scripts/acquire.py": "b42fdb9c99ffad9357223db53de2bdb68a6207f71e73755a3134b459ba471478",
+    "scripts/check_results.py": "ffed900bf38087ec2858a46aacaaaa723abca236401a843f1ce288be8673323b",
+    "tests/test_core.py": "ae7855f010f380194062df5d91a8bbfaaf30bb87d461f22d45738d0fdc109a71",
+    "tests/test_probe.py": "a2846f1da456e3401b7bcb74031ac9daafb64a47c44b569ff6e8ae79f9762797",
+    "requirements.txt": "b8cd3e03e80bed3a08da973ed0eacdb503d891c323ba61f14831cd2cd25738be",
+    "results/sample-manifest.json": "e0a897f5bf722c0a7ec634635e46d8f1d43b28339110c53659b8478fd2fef4ef",
+    "source/selected-inputs.json": "c6a478771bb7ccc3d9961584225d3fecc8a7175c7d91660cb9d82b50e304d67c",
+    "source/released-gsm8k-test.jsonl": "838ca574137d7a06fa814657754f733ecd389871d1ce8cba2ddfd8b567a694f5",
+    "source/DeepSeek-R1-Distill-Qwen-1.5B_knowlogic-train_best_probe-hs0-bs64-lr0.0001-wd0.001-alpha0.3-thres0.5-s42.pt": "94d434d5e2ba96099fc06d94b2c4ccb2744ac1056b0a147926135145ba45e02c",
+    "source/DeepSeek-R1-Distill-Qwen-1.5B_aime_83_24_best_probe-hs16-bs64-lr1e-05-wd0.01-alpha0.5-thres0.5-s42.pt": "3014a0d427c3e2758ad69af63d39e005ea8959802ad1d636ebe13f42e34f9d8f",
+    "source/DeepSeek-R1-Distill-Qwen-1.5B_math-train_best_probe-hs16-bs64-lr0.001-wd0.01-alpha2.0-thres0.5-s42.pt": "fb444ea7dde3ceb39f557668d14231b529a5a48cb12c80781be4d68f4b3fbd56",
+    "source/DeepSeek-R1-Distill-Qwen-1.5B_gsm8k-train_best_probe-hs16-bs64-lr1e-05-wd0.1-alpha2.0-thres0.5-s42.pt": "ba31b6b3fa4ae278e4a271608058871248c4a38da57fce9200f13ced59607d9e"
+  },
+  "model_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "model_files": {
+    "config.json": {
+      "sha256": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+      "bytes": 679
+    },
+    "model.safetensors": {
+      "sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+      "bytes": 3554214621
+    },
+    "tokenizer.json": {
+      "sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+      "bytes": 7031660
+    },
+    "tokenizer_config.json": {
+      "sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+      "bytes": 3071
+    },
+    "generation_config.json": {
+      "sha256": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+      "bytes": 181
+    },
+    "LICENSE": {
+      "sha256": "1c8f573e830ca9b3ebfeb7ace1823146e22b66f99ee223840e7637c9e745e1c7",
+      "bytes": 1064
+    }
+  },
+  "peer_reviews": [
+    "Protocol read to EOF: no must-fix; preserve right-pooling ablation interpretation",
+    "Five core files400lines read to EOF; checker gaps fixed before freeze: primary export equality and full forward identity/token-work reconstruction"
+  ],
+  "unit_tests_before_freeze": 7
+}

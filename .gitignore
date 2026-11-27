@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+papers/
+source/
+models/
+analysis/
+website/qa/
+.DS_Store
