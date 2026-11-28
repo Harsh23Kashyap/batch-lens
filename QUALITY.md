@@ -33,3 +33,11 @@ The completed post-run descriptive checker also independently validates all 1,02
 Public repository, exact-head CI/Pages, hosted-file equality and official PageSpeed results are pending at this pre-publication record. They will be recorded after observation. A local build or saved screenshot is not deployment, and a local navigation is not an official mobile Lighthouse measurement. No field-user data or general performance claim is inferred.
 
 The public boundary excludes original questions/reasoning, model/probe weights, private hidden vectors, PDFs, QA fixtures/screenshots, application records, correspondence and credentials. Codex assistance and source/font licenses remain explicit.
+
+## Initial hosted measurement and font repair
+
+Commit 04572ead9fe2a3a628a65aec5dd0a99fff02788a passed exact-head CI/Pages run 46092272432. The first official PageSpeed UI report, sjs7cd25brbpeuk4ri323x, measured mobile performance 95, FCP/LCP 942ms, TBT 0ms, CLS 0.134 and speed index 2476ms; desktop performance 100, FCP/LCP 274ms, TBT 0ms, CLS 0.004 and speed index 474ms. Accessibility, best practices and SEO were 100 on both. There is no CrUX field data. These are remote lab measurements, not a local headless run.
+
+The mobile report attributed its layout shift to the hero heading. An owned native-browser metric fixture measured the headline at 100px as 1189.203125px in Instrument Serif and 1564.2109375px in Georgia. A 76.025752% local fallback adjustment matches its width to 1189.1953125px. Replacing font-dependent ch limits with the corresponding fixed em widths also preserves the heading box before the web font arrives. Both measured phone heading boxes are 309.1171875 × 173.0390625px; the actual expanded phone at 200% remains 390px wide. A fresh hosted measurement follows after this repair is published.
+
+The post-font-repair whole-document axe check at actual390px/200% text with all four disclosures open has zero violations,50 passes and227 contrast-incomplete nodes, with no exclusions. Document width remains390px. This is separate from the earlier desktop and source scans.

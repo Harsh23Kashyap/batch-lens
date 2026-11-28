@@ -6,6 +6,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Instrument fallback";
+  src: local("Georgia");
+  size-adjust: 76.025752%;
+}
+@font-face {
   font-family: "DM Sans";
   src: url("fonts/dm-sans/dm-sans-normal-100-1000-latin.woff2") format("woff2");
   font-weight: 100 1000;
@@ -134,14 +139,14 @@ h4 {
 }
 h1,
 h2 {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Instrument fallback", Georgia, serif;
   font-weight: 400;
 }
 h1 {
   font-size: calc(clamp(52px, 6vw, 88px) * var(--font-scale));
   line-height: 1.03;
   letter-spacing: -0.03em;
-  max-width: 10ch;
+  max-width: 4.6em;
 }
 h2 {
   font-size: calc(clamp(38px, 4.3vw, 60px) * var(--font-scale));
@@ -941,7 +946,7 @@ footer p {
     margin-bottom: 40px;
   }
   h1 {
-    max-width: 12ch;
+    max-width: 5.52em;
     font-size: calc(56px * var(--font-scale));
   }
   .hero-sheet {
