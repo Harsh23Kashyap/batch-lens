@@ -1,5 +1,6 @@
 """Build the static replay from measured, independently recounted numeric outputs."""
 
+import base64
 import hashlib
 import html
 import json
@@ -43,7 +44,10 @@ def main():
     app = (WEB / "app.js").read_text().replace("DATA_VERSION", data_hash)
     app_hash = hashlib.sha256(app.encode()).hexdigest()[:12]
     (DIST / "app.js").write_text(app)
-    content = (WEB / "template.html").read_text().replace("/* STYLES */", (WEB / "style.css").read_text()).replace("<!-- EDITOR -->", (WEB / "editor.html").read_text()).replace("APP_VERSION", app_hash)
+    styles = (WEB / "style.css").read_text()
+    title_font = base64.b64encode((WEB / "fonts/instrument-serif/instrument-serif-normal-400-latin.woff2").read_bytes()).decode("ascii")
+    styles = styles.replace('url("fonts/instrument-serif/instrument-serif-normal-400-latin.woff2")', f'url("data:font/woff2;base64,{title_font}")')
+    content = (WEB / "template.html").read_text().replace("/* STYLES */", styles).replace("<!-- EDITOR -->", (WEB / "editor.html").read_text()).replace("APP_VERSION", app_hash)
     selected = {row["id"]: row for row in sample["selected"]}
     first = [selected[key] for key in sample["schedules"]["hash"][:8]]
     width = max(row["length"] for row in first)
