@@ -1,0 +1,268 @@
+[
+  {
+    "dtype": "torch.float16",
+    "mode": "singleton",
+    "ids": [
+      1097
+    ],
+    "hidden_shape": [
+      1,
+      780,
+      1536
+    ],
+    "nonfinite_hidden": 1198080,
+    "nonfinite_last_real": 1536,
+    "nonfinite_last_column": 1536,
+    "score_nonfinite": {
+      "gsm8k": 1,
+      "math": 1,
+      "aime": 1,
+      "knowlogic": 1
+    }
+  },
+  {
+    "dtype": "torch.float16",
+    "mode": "right-unmasked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 12029952,
+    "nonfinite_last_real": 12288,
+    "nonfinite_last_column": 12288,
+    "score_nonfinite": {
+      "gsm8k": 8,
+      "math": 8,
+      "aime": 8,
+      "knowlogic": 8
+    }
+  },
+  {
+    "dtype": "torch.float16",
+    "mode": "right-masked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 12029952,
+    "nonfinite_last_real": 12288,
+    "nonfinite_last_column": 12288,
+    "score_nonfinite": {
+      "gsm8k": 8,
+      "math": 8,
+      "aime": 8,
+      "knowlogic": 8
+    }
+  },
+  {
+    "dtype": "torch.float16",
+    "mode": "left-unmasked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 12029952,
+    "nonfinite_last_real": 12288,
+    "nonfinite_last_column": 12288,
+    "score_nonfinite": {
+      "gsm8k": 8,
+      "math": 8,
+      "aime": 8,
+      "knowlogic": 8
+    }
+  },
+  {
+    "dtype": "torch.float16",
+    "mode": "left-masked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 12029952,
+    "nonfinite_last_real": 12288,
+    "nonfinite_last_column": 12288,
+    "score_nonfinite": {
+      "gsm8k": 8,
+      "math": 8,
+      "aime": 8,
+      "knowlogic": 8
+    }
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "mode": "singleton",
+    "ids": [
+      1097
+    ],
+    "hidden_shape": [
+      1,
+      780,
+      1536
+    ],
+    "nonfinite_hidden": 0,
+    "nonfinite_last_real": 0,
+    "nonfinite_last_column": 0,
+    "score_nonfinite": {
+      "gsm8k": 0,
+      "math": 0,
+      "aime": 0,
+      "knowlogic": 0
+    }
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "mode": "right-unmasked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 0,
+    "nonfinite_last_real": 0,
+    "nonfinite_last_column": 0,
+    "score_nonfinite": {
+      "gsm8k": 0,
+      "math": 0,
+      "aime": 0,
+      "knowlogic": 0
+    }
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "mode": "right-masked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 0,
+    "nonfinite_last_real": 0,
+    "nonfinite_last_column": 0,
+    "score_nonfinite": {
+      "gsm8k": 0,
+      "math": 0,
+      "aime": 0,
+      "knowlogic": 0
+    }
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "mode": "left-unmasked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 0,
+    "nonfinite_last_real": 0,
+    "nonfinite_last_column": 0,
+    "score_nonfinite": {
+      "gsm8k": 0,
+      "math": 0,
+      "aime": 0,
+      "knowlogic": 0
+    }
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "mode": "left-masked",
+    "ids": [
+      1097,
+      457,
+      131,
+      360,
+      1234,
+      971,
+      438,
+      769
+    ],
+    "hidden_shape": [
+      8,
+      979,
+      1536
+    ],
+    "nonfinite_hidden": 0,
+    "nonfinite_last_real": 0,
+    "nonfinite_last_column": 0,
+    "score_nonfinite": {
+      "gsm8k": 0,
+      "math": 0,
+      "aime": 0,
+      "knowlogic": 0
+    }
+  }
+]

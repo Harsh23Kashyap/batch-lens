@@ -1,0 +1,17 @@
+{
+  "status": "numerically_infeasible",
+  "dtype": "float16",
+  "device": "mps",
+  "original_commit": "e8cd9cc",
+  "observed_progress": {
+    "singleton_anchors": 64,
+    "scheduled_batches": 32
+  },
+  "forward_metadata_persisted": false,
+  "vectors_persisted": false,
+  "scores_persisted": false,
+  "error": "ValueError: Scores must have complete matching finite anchors",
+  "outcome": "unresolved; no passing primary result",
+  "diagnostic": "numerical-diagnostic.json",
+  "replacement": "BF16 amendment frozen before replacement full-study scores"
+}

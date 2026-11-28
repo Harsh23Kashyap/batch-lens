@@ -1,0 +1,15 @@
+{
+  "id": "numerical-v1-bfloat16",
+  "frozen_at": "2026-11-28T00:22:35.174291+00:00",
+  "state": "before replacement full-study scores; diagnostic finite counts only",
+  "original_freeze_sha256": "9fb6d1f668fce160c2faa6d32bd03ce4999df3af5493df088b6452e3ed97cc0b",
+  "unchanged": "sample, model revision, probes, schedules, subjects, targets, score formulas and original frozen files",
+  "files": {
+    "AMENDMENTS.md": "25240c015522235321c102ebc49ef2cade8f8ad345eef4b2d8330a3b7c444097",
+    "scripts/run_bfloat16.py": "41707d998e0139ee00ab3b4d0cd28c9e4fb109de152c758d452374b465eef877",
+    "scripts/diagnose_numeric.py": "646fe47b3aa551f98c7f9a318eb53db19051a7c77c330960ca15e36be3d810a1",
+    "scripts/check_amendment.py": "b7166c384b24d7315e02704a209bc45b25a6b9a16823b9279f3172f863de37de",
+    "results/numerical-diagnostic.json": "842715b86d51988867a68c038a71162cc5b6fc1af65d5ad39b3704e09d511fbe",
+    "results/failed-fp16.json": "27332fab451142151ecafd13d74e725c14c74993b66ef10078863f0993a8e209"
+  }
+}
