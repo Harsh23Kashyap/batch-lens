@@ -1,0 +1,19 @@
+{
+  "measured_implementation_commit": "08464d6",
+  "original_scientific_commit": "e8cd9cc",
+  "original_status": "FP16 numerically infeasible",
+  "successful_run": "explicit prospective BF16 amendment",
+  "files": {
+    "scores.json": "a54342cc22d4ab3045c11fd5a2e642513b71b262d0930b5dfe25d363d743f6b1",
+    "forwards.json": "7ffe89ebef9163e2edc47bcefa5d747dfea519394fb80a6debdb945937bdf8c1",
+    "summary.json": "da2d4f57f0d80c12548c280ce731c423aa1bdf0e345376bc60f4dcc844bb80fe",
+    "sample-manifest.json": "e0a897f5bf722c0a7ec634635e46d8f1d43b28339110c53659b8478fd2fef4ef",
+    "local-validation.json": "9ba6c58e21366784d9ae0088ed66908df007cff418b9a793029c7b6fe04f00d6",
+    "failed-fp16.json": "27332fab451142151ecafd13d74e725c14c74993b66ef10078863f0993a8e209",
+    "numerical-diagnostic.json": "842715b86d51988867a68c038a71162cc5b6fc1af65d5ad39b3704e09d511fbe",
+    "descriptive.json": "f3664b4c1fb65900e20dfed23bf440f75e8f9054beabde5a5855c9fb6f3bc509",
+    "descriptive-validation-local.json": "4d789f7fc99cd72760e2d82c775ad013a7c88ef5298542d1aba8b9a3fb00b706"
+  },
+  "private_vector_sha256": "d145c22466240586d4eda4f696be6364765f443af2548025915b3152eab2176d",
+  "note": "Post-run integrity record, not a pre-evaluation registration."
+}

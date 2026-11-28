@@ -7,3 +7,5 @@ models/
 analysis/
 website/qa/
 .DS_Store
+results/validation.json
+website/dist/

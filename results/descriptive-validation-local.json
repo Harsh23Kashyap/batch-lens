@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "analysis_code_timing": "post-run, prespecified descriptive endpoints",
+  "public_l2_records_recounted": 1024,
+  "l2_groups_recounted": 16,
+  "score_groups_recounted": 64,
+  "score_comparisons_recounted": 4096,
+  "private_vector_distances_checked": 1024,
+  "private_vector_parity": "passed",
+  "frozen_paths_checked": {
+    "freeze.json": 16,
+    "amendment-freeze.json": 6
+  },
+  "private_frozen_paths_skipped": [],
+  "descriptive_sha256": "f3664b4c1fb65900e20dfed23bf440f75e8f9054beabde5a5855c9fb6f3bc509"
+}

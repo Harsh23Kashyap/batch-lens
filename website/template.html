@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Batch Lens · A verifier batching audit</title>
+    <meta
+      name="description"
+      content="Actual hidden-state scores from 64 released reasoning prefixes. Inspect batch companions, padding and four extraction adapters, then try an authored mask sandbox."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/instrument-serif/instrument-serif-normal-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/dm-sans/dm-sans-normal-100-1000-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      /* STYLES */
+    </style>
+    <script src="app.js?v=APP_VERSION" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to experiment</a>
+    <div id="ui-content">
+      <header class="masthead">
+        <a href="#" class="wordmark" aria-label="Batch Lens, start"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 7h24M4 15h18M4 23h12" />
+            <path d="M24 11v8M18 19v8" class="notch" /></svg
+          >Batch Lens</a
+        >
+        <nav aria-label="Main">
+          <a href="#replay">Replay</a><a href="#mask-lab">Mask lab</a
+          ><a href="#methods">Methods</a>
+        </nav>
+        <div class="utilities">
+          <button id="motion" aria-pressed="true">Motion on</button
+          ><button id="theme" aria-pressed="false">Dark view</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="overline">
+              An extraction audit · Inspired by He He’s work
+            </p>
+            <h1 id="hero-title">A score should survive a new batch.</h1>
+            <p class="lede">
+              The input stays the same. Its companions change. Does a
+              hidden-state verifier give the same score?
+            </p>
+            <div class="hero-actions">
+              <a class="primary" href="#replay"
+                >Inspect the measured run <span aria-hidden="true">↗</span></a
+              ><a href="#results">See the result</a>
+            </div>
+            <p class="quiet scope">
+              64 released prefixes. Four pretrained probes.<br />Actual model
+              forwards, replayed here.
+            </p>
+          </div>
+          <div class="hero-sheet">
+            <div class="sheet-head">
+              <span>One batch, eight lengths</span
+              ><button id="animate">
+                Replay pooling <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+            <div
+              id="hero-ribbons"
+              role="group"
+              class="ribbons"
+              aria-label="Actual first hash-ordered batch"
+            >
+              <!-- HERO_RIBBONS -->
+            </div>
+            <div class="sheet-key">
+              <span><i class="real-key"></i>Real input</span
+              ><span><i class="pad-key"></i>Padding</span
+              ><span><i class="cursor-key"></i>Last real token</span>
+            </div>
+            <p class="quiet">
+              Ribbons use measured token lengths. The cursor illustrates
+              pooling; it does not run inference.
+            </p>
+          </div>
+        </section>
+        <section
+          id="results"
+          class="result-section"
+          aria-labelledby="result-title"
+        >
+          <div class="section-intro">
+            <p class="overline">The fixed primary result</p>
+            <h2 id="result-title"><!-- RESULT_HEADLINE --></h2>
+            <p><!-- PRIMARY_COPY --></p>
+            <p class="caution">
+              Batch invariance measures consistency. It does not establish
+              correctness or calibrate a safe acceptance threshold.
+            </p>
+            <a href="downloads/summary.json" download
+              >Download the numerical summary
+              <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="primary-panel">
+            <!-- PRIMARY_CHART -->
+            <div class="primary-foot"><!-- PRIMARY_FOOT --></div>
+          </div>
+        </section>
+        <section
+          id="replay"
+          aria-labelledby="replay-title"
+          class="replay-section"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="overline">Saved model outputs</p>
+              <h2 id="replay-title">Change the companions.</h2>
+            </div>
+            <p>
+              The controls select recorded evaluations. No model or correctness
+              judge runs in your browser.
+            </p>
+          </div>
+          <div id="loading" role="status" class="message">
+            Loading the measured replay…
+          </div>
+          <div id="load-error" class="message error" hidden>
+            <p>
+              Could not load the measured data. The static result and methods
+              are still available.
+            </p>
+            <button id="retry">Retry results</button>
+          </div>
+          <div id="replay-app" hidden>
+            <div class="control-strip">
+              <div>
+                <p class="control-label" id="probe-label">Probe training set</p>
+                <div
+                  class="segmented"
+                  role="group"
+                  aria-labelledby="probe-label"
+                >
+                  <button data-probe="gsm8k" aria-pressed="true">GSM8K</button
+                  ><button data-probe="math" aria-pressed="false">MATH</button
+                  ><button data-probe="aime" aria-pressed="false">AIME</button
+                  ><button data-probe="knowlogic" aria-pressed="false">
+                    KnowLogic
+                  </button>
+                </div>
+              </div>
+              <div>
+                <p class="control-label" id="side-label">Padding side</p>
+                <div
+                  class="segmented"
+                  role="group"
+                  aria-labelledby="side-label"
+                >
+                  <button data-side="right" aria-pressed="true">Right</button
+                  ><button data-side="left" aria-pressed="false">Left</button>
+                </div>
+              </div>
+              <div>
+                <p class="control-label" id="schedule-label">Companions</p>
+                <div
+                  class="segmented"
+                  role="group"
+                  aria-labelledby="schedule-label"
+                >
+                  <button data-schedule="hash" aria-pressed="true">
+                    Hash order</button
+                  ><button data-schedule="length" aria-pressed="false">
+                    Similar lengths
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="case-controls">
+              <div class="search">
+                <label for="case-search">Find a source row ID</label
+                ><input
+                  id="case-search"
+                  type="search"
+                  placeholder="e.g. 24"
+                  autocomplete="off"
+                />
+              </div>
+              <label class="check"
+                ><input id="flips-only" type="checkbox" />Only score-threshold
+                flips</label
+              ><button id="reset">Reset replay</button>
+            </div>
+            <p class="quiet" id="filter-count"></p>
+            <div id="empty" class="message" hidden>
+              <p>No saved cases match these filters.</p>
+              <button id="clear-filter">Show all cases</button>
+            </div>
+            <div id="case-view">
+              <div class="case-heading">
+                <div>
+                  <p class="overline" id="case-position"></p>
+                  <h3 id="case-title"></h3>
+                  <p class="quiet" id="case-meta"></p>
+                </div>
+                <div class="stepper">
+                  <button id="previous" aria-label="Previous case">←</button
+                  ><button id="next" aria-label="Next case">→</button
+                  ><button id="export-case">
+                    Save this case <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
+              </div>
+              <label class="range-label" for="case-index"
+                >Browse the matching cases
+                <output id="case-range-value"></output></label
+              ><input id="case-index" type="range" min="0" max="63" value="0" />
+              <div class="replay-grid">
+                <div class="batch-panel">
+                  <div class="sheet-head">
+                    <h4>Its actual batch</h4>
+                    <span id="batch-width" class="quiet"></span>
+                  </div>
+                  <p class="quiet">Choose a companion to inspect its scores.</p>
+                  <div id="batch-ribbons" class="ribbons"></div>
+                  <p class="quiet">
+                    Bars show real input length; the pale remainder is padding.
+                  </p>
+                </div>
+                <div class="scores-panel">
+                  <div class="anchor">
+                    <span>Evaluated alone</span
+                    ><strong id="anchor-score"></strong>
+                  </div>
+                  <div id="adapter-scores"></div>
+                  <p class="quiet">
+                    Scores are sigmoid outputs of the released probe, shown on a
+                    0–1 scale. A 0.5 crossing is a descriptive flip, not a
+                    safety decision.
+                  </p>
+                </div>
+              </div>
+              <details>
+                <summary>Exact scores and source hashes for this case</summary>
+                <div
+                  class="table-scroll"
+                  role="region"
+                  aria-label="Selected case numeric results"
+                  tabindex="0"
+                >
+                  <table>
+                    <caption>
+                      Same input, selected probe and batch schedule
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Extraction adapter</th>
+                        <th scope="col">Score</th>
+                        <th scope="col">Absolute drift</th>
+                        <th scope="col">Pooled index</th>
+                        <th scope="col">0.5 flip</th>
+                      </tr>
+                    </thead>
+                    <tbody id="case-table"></tbody>
+                  </table>
+                </div>
+                <p id="case-hash" class="hash quiet"></p>
+              </details>
+            </div>
+            <div class="overview-heading">
+              <div>
+                <h3>Against the singleton anchor</h3>
+                <p class="quiet">
+                  Every point is a recorded scheduled evaluation. Points on the
+                  line agree with evaluating that input alone.
+                </p>
+              </div>
+              <p class="quiet">
+                Rust circles: released call shape<br />Moss squares: mask + real
+                token
+              </p>
+            </div>
+            <div
+              class="scatter-scroll"
+              role="region"
+              aria-label="Batch scores against singleton scores"
+              tabindex="0"
+            >
+              <div id="scatter"></div>
+            </div>
+            <p class="quiet">
+              Both schedules, 128 points per adapter from 64 repeated subjects.
+              The outlined points belong to the selected source row.
+              <a href="figures/primary-score-scatter.svg" download
+                >Download the fixed primary figure</a
+              >.
+            </p>
+            <div class="overview-heading">
+              <div>
+                <h3>The full adapter comparison</h3>
+                <p class="quiet">
+                  Selected probe and padding side, both schedules together. 64
+                  repeated subjects, 128 scheduled evaluations per adapter.
+                </p>
+              </div>
+              <p id="comparison-label" class="quiet"></p>
+            </div>
+            <div id="group-chart" class="group-chart"></div>
+            <details>
+              <summary>All 32 prespecified numeric summaries</summary>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="All adapter summaries"
+                tabindex="0"
+              >
+                <!-- GROUP_TABLE -->
+              </div>
+            </details>
+          </div>
+          <p
+            id="selection-status"
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+        <section
+          id="mask-lab"
+          class="mask-section"
+          aria-labelledby="mask-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="overline">An application of the adapter contract</p>
+              <h2 id="mask-title">Find the token you meant.</h2>
+            </div>
+            <p>
+              An authored indexing sandbox. Change the geometry to see what an
+              extraction adapter reads. These edits do not produce a model
+              score.
+            </p>
+          </div>
+          <div class="sandbox">
+            <div class="sandbox-controls">
+              <label for="toy-length"
+                >Real tokens <output id="toy-length-out">7</output></label
+              ><input
+                id="toy-length"
+                type="range"
+                min="1"
+                max="16"
+                value="7"
+              /><label for="toy-width"
+                >Padded width <output id="toy-width-out">12</output></label
+              ><input id="toy-width" type="range" min="7" max="20" value="12" />
+              <p class="control-label" id="toy-side-label">
+                Sandbox padding side
+              </p>
+              <div
+                class="segmented"
+                role="group"
+                aria-labelledby="toy-side-label"
+              >
+                <button data-toy-side="right" aria-pressed="true">Right</button
+                ><button data-toy-side="left" aria-pressed="false">Left</button>
+              </div>
+              <button id="toy-reset">Reset sandbox</button>
+            </div>
+            <div class="sandbox-display">
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Authored token mask and position indices"
+                tabindex="0"
+              >
+                <div id="toy-grid" class="toy-grid"></div>
+              </div>
+              <div id="toy-explanation" class="toy-explanation"></div>
+              <p class="quiet">
+                Zero-based indices. Valid-token positions count only mask values
+                of one. No sequence text, reasoning or checkpoint is downloaded.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          id="methods"
+          class="methods-section"
+          aria-labelledby="methods-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="overline">Sources, checks and limits</p>
+              <h2 id="methods-title">What this run can tell us.</h2>
+            </div>
+            <p>
+              The proposed change is an extraction adapter around the paper’s
+              mechanism. The original paper’s accuracy and token-savings results
+              are outside this experiment.
+            </p>
+          </div>
+          <div class="method-columns">
+            <div>
+              <h3>The measured run</h3>
+              <p>
+                DeepSeek-R1-Distill-Qwen-1.5B, pinned revision, BF16 on Apple
+                MPS, following a documented FP16 numerical failure, with eager
+                attention. Four author-released probes run in float32. The 64
+                prefixes were selected by a label-free hash rule before any
+                score was computed.
+              </p>
+              <p><!-- RUN_COUNTS --></p>
+              <details>
+                <summary>Selection, freezing and validation</summary>
+                <p>
+                  <a href="downloads/descriptive.json" download
+                    >Representation and per-schedule diagnostics</a
+                  >
+                  include all 1,024 vector distances. This reporting was
+                  implemented after the run for the prespecified descriptive
+                  endpoints; it does not change the primary.
+                </p>
+                <p>
+                  1,319 released GSM8K test completions; 449 fit the
+                  128–1,024-token eligibility rule. The first 64 hash-ordered
+                  eligible rows use their full reasoning prefix. Neither
+                  correctness labels nor observed drift selected them.
+                </p>
+                <p><!-- VALIDATION_COPY --></p>
+                <p>
+                  The original FP16 run failed numerically. A fixed diagnostic
+                  found finite values in BF16; the replacement used both
+                  adapters in BF16 and was committed before replacement study
+                  scores. The original protocol and scientific code remain
+                  preserved alongside the amendment. Public CI recounts the
+                  numeric outputs. A separate local check also recomputes all
+                  probe scores from the saved hidden vectors and original
+                  weights.
+                </p>
+              </details>
+            </div>
+            <div>
+              <h3>The interpretation</h3>
+              <p>
+                Trailing padding follows the real input in a causal decoder.
+                Selecting the last real token can therefore be sufficient on the
+                right. Leading padding also changes the attended context and
+                token positions. Both sides and both ablations are shown.
+              </p>
+              <details>
+                <summary>Boundaries and next work</summary>
+                <p>
+                  A stable output can be incorrect or miscalibrated. This run
+                  uses short prefixes, one model, one local FP16/MPS environment
+                  and fixed batches of eight. It does not reproduce NF4/CUDA
+                  runs, early-exit decisions, the paper’s labels, accuracy or
+                  throughput.
+                </p>
+                <p>
+                  A next test would repeat the frozen adapter comparison across
+                  dtypes and hardware, then evaluate correctness and calibration
+                  on a separately labelled set. No such follow-up result is
+                  claimed here.
+                </p>
+              </details>
+            </div>
+          </div>
+          <div class="source-row">
+            <a href="https://arxiv.org/abs/2504.05419"
+              >Read the paper <span aria-hidden="true">↗</span></a
+            ><a
+              href="https://github.com/AngelaZZZ-611/reasoning_models_probing/tree/309d790fca62796c9149ec4a65fa295847d49954"
+              >Released research <span aria-hidden="true">↗</span></a
+            ><a href="https://github.com/Harsh23Kashyap/batch-lens"
+              >This project on GitHub <span aria-hidden="true">↗</span></a
+            ><a href="downloads/PROTOCOL.md" download
+              >Original protocol <span aria-hidden="true">↓</span></a
+            ><a href="downloads/AMENDMENTS.md" download
+              >Numerical amendment <span aria-hidden="true">↓</span></a
+            ><a href="downloads/source.zip" download
+              >Own code + numeric results <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </section>
+      </main>
+      <footer>
+        <p>
+          Built by Harsh Kashyap with Codex assistance. An independent study; no
+          affiliation or endorsement is implied.
+        </p>
+        <p>
+          Raw questions, reasoning, probe weights and hidden vectors stay out of
+          this site.
+        </p>
+      </footer>
+    </div>
+    <!-- EDITOR -->
+  </body>
+</html>

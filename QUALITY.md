@@ -1,0 +1,35 @@
+# Batch Lens quality evidence
+
+Research execution, local checks, publication and external performance are separate states. This record is updated when each is observed.
+
+## Scientific result and integrity
+
+- Original 16-file scientific freeze preserved at e8cd9cc. Its FP16/MPS run failed numerically; no successful original outcome is claimed.
+- Prospective six-file BF16 amendment preserved at 08464d6 before replacement full-study scores. Same cases, schedules, probes and targets.
+- Actual replacement: 128 backbone forwards, 576 item evaluations, 1,088 vectors and 4,352 scores. Right-padding GSM8K mean drift 0.08827072→0; pooling the last real token without a mask also reaches zero on that side. Corrected left-padding drift remains nonzero.
+- Independent scalar recount: 192 summary cells, all ordered forward/coverage/index/token records and primary conditions; local float64 NumPy probe parity for all 4,352 scores within 2e-6. Zero observed differences. All 16 original and six amendment hashes match.
+- Seven pre-freeze local core/probe/tiny-decoder tests. The five NumPy core tests were freshly rerun for the public saved-data path. CI will separately record its actual scope; it does not receive private vectors or pretrained weights.
+
+## Interaction and accessibility
+
+The owned same-origin fixture checks all 1,024 case/probe/padding/schedule views, 4,096 adapter-score/index cells and 1,024 singleton displays against saved JSON. Native browser checks are a separate evidence layer: all scientific control types, companion selection, range boundaries, flip/search/empty/reset, finite pooling replay and motion off, both themes, authored mask lengths/sides/reset, source Styles/Back/Apply/Cancel and actual JSON export/readback.
+
+Actual IAB widths 1440/768/390 match document width at ordinary text. At 390px, expanded details fit with 200% and 250% text after numeric-label repairs. The scatter region was focused and scrolled 40px with ArrowRight. Source Styles reads the explicitly owned stylesheet; Shift+Tab reaches Back. A temporary CSS marker applied with Ctrl+Enter and disappeared on Cancel; a subsequent MATH probe selection worked. All four primary editor actions fit the viewport.
+
+Before the final palette/marker refinement, full-document phone 390/200% with all four disclosures open had zero violations in light/dark/visible-editor scans (50 passes each, 227/227/230 contrast-incomplete nodes). Source had zero violations, 21 passes and one contrast-incomplete node. No nodes were excluded. Later contrast refinement strengthens control boundaries and uses circle/square series; final fresh checks are appended below rather than represented as the earlier measurements.
+
+Calculated token pairs: light body 12.66:1, secondary 5.71:1, selected row 11.06:1 and control border 3.61:1; dark body 13.23:1, secondary 9.53:1, selected row 9.09:1 and control border 5.79:1. At 0.8 opacity, the light released/corrected plot markers are 3.98/3.68:1, dark 5.74/6.71:1. Calculations cover these pairs, not every conceivable overlay. Source palette and remaining SVG/short-value incompletes retain their raw evidence.
+
+Spoken VoiceOver/NVDA, print, all rich-text formatting commands, clipboard contents and actual OS-level reduced-motion emulation have not been performed. Reduced-motion guards and finite stop conditions are implemented and read.
+
+## Final local follow-up
+
+After the final circle/square and control-border refinement, the actual 1440px desktop whole-document axe scan has zero violations, 44 passes and fifteen contrast-incomplete nodes. The full 1,024-view/4,096-adapter-score fixture was rerun and passed. A real private-copy HTTP404 preserved the static findings and showed Retry results; restoring its data and clicking Retry loaded all 64 cases. The actual source row 1097 JSON download was parsed and matched all four adapter records and its singleton. Final phone 390px/200% with all four disclosures open measured document width 390px. Research data and both freezes are unchanged.
+
+The completed post-run descriptive checker also independently validates all 1,024 raw-vector distances, sixteen L2 groups and sixty-four per-schedule score groups. Public-only validation skips private-vector parity explicitly; the original complete local report remains preserved.
+
+## Publication and performance
+
+Public repository, exact-head CI/Pages, hosted-file equality and official PageSpeed results are pending at this pre-publication record. They will be recorded after observation. A local build or saved screenshot is not deployment, and a local navigation is not an official mobile Lighthouse measurement. No field-user data or general performance claim is inferred.
+
+The public boundary excludes original questions/reasoning, model/probe weights, private hidden vectors, PDFs, QA fixtures/screenshots, application records, correspondence and credentials. Codex assistance and source/font licenses remain explicit.

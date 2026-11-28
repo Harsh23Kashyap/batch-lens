@@ -1,0 +1,12 @@
+{
+  "numeric_summaries": 192,
+  "representations": 1088,
+  "public_scores": 4352,
+  "local_vector_probe_parity": {
+    "available": true,
+    "scores": 4352
+  },
+  "available_frozen_hashes": 16,
+  "primary": "passed",
+  "differences": 0
+}
