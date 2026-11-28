@@ -30,7 +30,7 @@ The completed post-run descriptive checker also independently validates all 1,02
 
 ## Publication and performance
 
-Public repository, exact-head CI/Pages, hosted-file equality and official PageSpeed results are pending at this pre-publication record. They will be recorded after observation. A local build or saved screenshot is not deployment, and a local navigation is not an official mobile Lighthouse measurement. No field-user data or general performance claim is inferred.
+The reviewed 55-path package is published in Harsh23Kashyap/batch-lens. Implementation commit 813d29147fcd5d498a5d2e3cb32f73805dffa73b passed exact-head CI/Pages run 46092829999. Hosted-byte verification and the final evidence-record publication are tracked separately from the measured implementation. No field-user data or general performance claim is inferred.
 
 The public boundary excludes original questions/reasoning, model/probe weights, private hidden vectors, PDFs, QA fixtures/screenshots, application records, correspondence and credentials. Codex assistance and source/font licenses remain explicit.
 
@@ -42,4 +42,8 @@ The mobile report attributed its layout shift to the hero heading. An owned nati
 
 The post-font-repair whole-document axe check at actual390px/200% text with all four disclosures open has zero violations,50 passes and227 contrast-incomplete nodes, with no exclusions. Document width remains390px. This is separate from the earlier desktop and source scans.
 
-The first fallback-only hosted retest (dau7dlrfteuv2w5rrgicpc) still reported mobile CLS0.126 and performance96, with the same heading and web-font requests identified. Native macOS metric matching alone did not resolve the remote loading shift. The builder now inlines the unchanged, licensed15,040-byte title font into the critical stylesheet and removes its redundant preload. This keeps the intended display face available in the HTML instead of depending on a platform-local fallback during its network round trip. The source font and OFL are unchanged. This is a loading repair, not a claim that the earlier fallback-only retest passed.
+The first fallback-only hosted retest (dau7dlrfteuv2w5rrgicpc) still reported mobile CLS 0.126 and performance96, with the same heading and web-font requests identified. Native macOS metric matching alone did not resolve the remote loading shift. The builder now inlines the unchanged, licensed15,040-byte title font into the critical stylesheet and removes its redundant preload. This keeps the intended display face available in the HTML instead of depending on a platform-local fallback during its network round trip. The source font and OFL are unchanged. This is a loading repair, not a claim that the earlier fallback-only retest passed.
+
+## Final official measurement
+
+On implementation 813d29147fcd5d498a5d2e3cb32f73805dffa73b, official PageSpeed report we01gobvbizftxknn4kop0 measured mobile performance 99, FCP/LCP 945ms, TBT 0ms, CLS 0.068 and speed index 945ms. Desktop performance 100, FCP/LCP 274ms, TBT 0ms, CLS 0.005 and speed index 430ms. Accessibility, best practices and SEO are 100 on both. Lighthouse 13.6.0 used its remote mobile/desktop lab profiles; there is no CrUX field dataset. The remaining 62KiB cache-lifetime advisory comes from the host’s policy. Mobile layout shift fell from 0.134 to 0.068, below 0.1, but did not become zero. The fallback-only attempt remains documented above.
