@@ -1,0 +1,32 @@
+{
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app.js": "9100930ffa3f7588aa776d99e9df4aa5de49b9628a5a52452b726e5fd4484e74",
+    "data.json": "63ad9a7be18ca98bdef97904bea9d5b1cd2c4dad005507f6b3e2c589c1150466",
+    "downloads/AMENDMENTS.md": "25240c015522235321c102ebc49ef2cade8f8ad345eef4b2d8330a3b7c444097",
+    "downloads/FINDINGS.md": "11c606c328454b48bfa9bb829ee200b4cd7a22cbca3567170ec90052ba0d27f1",
+    "downloads/PROTOCOL.md": "a9707efa25351ce70614c0dd2125dfdb96fa375c07f6fced7c7f05fec3c826e7",
+    "downloads/SOURCE_COVERAGE.md": "836f7f82c12ced2fd03638bb14b8fbade8a4a5a5831e4574a6038b6a8c25a336",
+    "downloads/descriptive-validation-local.json": "4d789f7fc99cd72760e2d82c775ad013a7c88ef5298542d1aba8b9a3fb00b706",
+    "downloads/descriptive.json": "f3664b4c1fb65900e20dfed23bf440f75e8f9054beabde5a5855c9fb6f3bc509",
+    "downloads/forwards.json": "7ffe89ebef9163e2edc47bcefa5d747dfea519394fb80a6debdb945937bdf8c1",
+    "downloads/local-validation.json": "9ba6c58e21366784d9ae0088ed66908df007cff418b9a793029c7b6fe04f00d6",
+    "downloads/sample-manifest.json": "e0a897f5bf722c0a7ec634635e46d8f1d43b28339110c53659b8478fd2fef4ef",
+    "downloads/scores.json": "a54342cc22d4ab3045c11fd5a2e642513b71b262d0930b5dfe25d363d743f6b1",
+    "downloads/source.zip": "1dafacdac452d70e1bba2fc86b5e86e8d1039fe2d790352f281332ab32366f0d",
+    "downloads/summary.json": "da2d4f57f0d80c12548c280ce731c423aa1bdf0e345376bc60f4dcc844bb80fe",
+    "favicon.svg": "8f50170ded94eddded24d635ba0b138b9acc77b86e5a897053ec925c9cba7bcc",
+    "figures/primary-score-scatter.svg": "39fdc7ab4ddcd7811a77f28d77f2417ded2dfaa0a2db709fa1dddfe4d32f10ea",
+    "fonts/dm-sans/OFL.txt": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+    "fonts/dm-sans/SOURCE.txt": "9b366fecba67085a18bfd733a9c70510dfb5d831078c08f3176bc1b1eb6da860",
+    "fonts/dm-sans/dm-sans-italic-100-1000-latin.woff2": "06596e93170b0e13b8f1b60b93774c4d317e4a15c83ce106634090c603142d2f",
+    "fonts/dm-sans/dm-sans-normal-100-1000-latin.woff2": "aa530716b0d351866af7dbfa3eee4120fb36f2d071baff8c234185141865c7ff",
+    "fonts/dm-sans/font-face.css": "aac7606dea0af0cc4dfa71aa33a3e61dd16bd44ab8cc40ace3db9d16ab158c7a",
+    "fonts/instrument-serif/OFL.txt": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+    "fonts/instrument-serif/SOURCE.txt": "6ec05130b8823b8cb28ed130e983f2a1228f48346461a46f817f552b17d401cb",
+    "fonts/instrument-serif/font-face.css": "ca2c894bd1765a2415bfc4c1811d8c391e100eaedd8cbb208bb9aecf1ab1a257",
+    "fonts/instrument-serif/instrument-serif-italic-400-latin.woff2": "6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702",
+    "fonts/instrument-serif/instrument-serif-normal-400-latin.woff2": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d",
+    "index.html": "3223e8403b0d111575a27f486d296f873b2a48ef3761aa7ee10db61370bd72eb"
+  }
+}

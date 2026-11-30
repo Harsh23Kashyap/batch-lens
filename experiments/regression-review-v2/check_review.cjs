@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('ui-src/review.js','utf8').replace('  load();\n})();','  globalThis.reviewTest={valid,failures,summaries};\n})();');
+const values={mean:{value:'.01'},max:{value:'.01'},flips:{value:'0'}};
+const sandbox={document:{getElementById:id=>values[id],addEventListener(){}},console};vm.runInNewContext(source,sandbox);const api=sandbox.reviewTest;
+const groups=JSON.parse(fs.readFileSync('results/summary.json')).groups;
+assert.equal(api.valid(),true);values.mean.value='';assert.equal(api.valid(),false);values.mean.value='.01';values.flips.value='.5';assert.equal(api.valid(),false);values.flips.value='0';
+const strict=api.summaries(groups,{mean:.01,max:.01,flips:0});assert.equal(strict.filter(g=>g.passing===g.groups).length,0);
+const right=api.summaries(groups.filter(g=>g.side==='right'),{mean:0,max:0,flips:0});assert.deepEqual(Array.from(right.filter(g=>g.passing===g.groups),g=>g.method),['unmasked-real','stable']);
+const all=api.summaries(groups,{mean:1,max:1,flips:128});assert.equal(all.filter(g=>g.passing===g.groups).length,4);assert.equal(all.every(g=>g.groups===8),true);
+console.log('Pass: invalid limits, strict both-side rejection, exact-zero pooling controls, all32group coverage.');
