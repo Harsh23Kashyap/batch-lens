@@ -1,6 +1,6 @@
 # Sources and licenses
 
-Own study and website code: MIT, copyright 2026 Harsh Kashyap. Created with Codex assistance.
+Own study and website code: MIT, copyright 2026 Harsh Kashyap.
 
 - Paper: *Reasoning Models Know When They’re Right: Probing Hidden States for Self-Verification*, [arXiv:2504.05419v1](https://arxiv.org/abs/2504.05419v1). Attribution is not an endorsement. The paper PDF is not distributed.
 - The author-linked repository is pinned at `309d790fca62796c9149ec4a65fa295847d49954`. No code license was found in the inspected source tree. Its implementation is read-only evidence. Raw source, released questions/reasoning, public probe archive and weights are not included. Acquire original artifacts from their linked source under its terms if reproducing the local model run.

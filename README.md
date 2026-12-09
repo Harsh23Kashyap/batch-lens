@@ -50,4 +50,4 @@ The separately implemented post-run descriptive analysis reports representation 
 
 Batch Lens selects the actual case, companions, padding side and probe. It shows singleton/adapter scores, all 32 summaries, the full paired scatter and a JSON export. An authored mask sandbox demonstrates indices and valid-token positions without generating a model score. A finite pooling animation has explicit replay and motion-off controls. Exact values and source hashes remain accessible outside the figures.
 
-Harsh Kashyap built this independent study with Codex assistance. The paper’s authors have not reviewed or endorsed it. Own code is MIT; licenses and source boundaries are in THIRD_PARTY_NOTICES.md. Deployment, accessibility and performance are recorded separately in QUALITY.md when verified.
+Harsh Kashyap built this independent study. The paper’s authors have not reviewed or endorsed it. Own code is MIT; licenses and source boundaries are in THIRD_PARTY_NOTICES.md. Deployment, accessibility and performance are recorded separately in QUALITY.md when verified.
