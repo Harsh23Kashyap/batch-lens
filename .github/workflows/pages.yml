@@ -16,6 +16,8 @@ jobs:
       pages: write
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Prepare original inputs for frozen validation
+        run: python3 presentation/check_copy_inputs.py
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
