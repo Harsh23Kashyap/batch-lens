@@ -21,6 +21,9 @@ The paper and selected extraction source were read through the coverage stated i
 
 Python 3.12+ and Node are sufficient for the saved-data path; no model or GPU is needed.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-check.txt
